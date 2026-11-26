@@ -101,12 +101,12 @@ export default function Hero() {
                   borderRadius: 9999,
                   bgcolor: "rgba(255,255,255,0.1)",
                   border: "1px solid rgba(255,255,255,0.18)",
-                  mb: 4,
+                  mb: { xs: 3, sm: 4 },
                   flexWrap: "wrap",
                   maxWidth: "100%",
                 }}
               >
-                <VerifiedIcon sx={{ fontSize: 16, color: "#F27501" }} />
+                <VerifiedIcon sx={{ fontSize: 16, color: "#F27501", flexShrink: 0 }} />
                 <Typography
                   variant="caption"
                   sx={{
@@ -115,7 +115,6 @@ export default function Hero() {
                     letterSpacing: "0.04em",
                     textTransform: "uppercase",
                     fontSize: { xs: "0.68rem", sm: "0.72rem" },
-                    whiteSpace: "nowrap",
                   }}
                 >
                   Registered Humanitarian Trust
@@ -153,9 +152,9 @@ export default function Hero() {
                 highlightWord="Boundaries."
                 highlightColor="#F27501"
                 style={{
-                  fontSize: "clamp(2rem, 5vw, 4.4rem)",
+                  fontSize: "clamp(1.85rem, 5vw, 4.4rem)",
                   fontWeight: 900,
-                  lineHeight: 1.08,
+                  lineHeight: 1.1,
                   letterSpacing: "-0.03em",
                   color: "#FFFFFF",
                   wordBreak: "break-word",
@@ -237,12 +236,13 @@ export default function Hero() {
               <Box
                 sx={{
                   display: "flex",
-                  flexWrap: "wrap",
+                  flexDirection: { xs: "column", sm: "row" },
                   gap: 2,
-                  alignItems: "center",
+                  alignItems: { xs: "stretch", sm: "center" },
+                  width: "100%",
                 }}
               >
-                <MagneticButton strength={0.2}>
+                <MagneticButton strength={0.2} style={{ width: "100%" }}>
                   <Button
                     component={Link}
                     href="/about"
@@ -251,6 +251,7 @@ export default function Hero() {
                     size="large"
                     endIcon={<ArrowForwardIcon />}
                     sx={{
+                      width: { xs: "100%", sm: "auto" },
                       px: { xs: 3, sm: 4 },
                       py: 1.6,
                       fontWeight: 800,
@@ -270,6 +271,7 @@ export default function Hero() {
                   variant="outlined"
                   size="large"
                   sx={{
+                    width: { xs: "100%", sm: "auto" },
                     px: { xs: 3, sm: 3.5 },
                     py: 1.5,
                     fontWeight: 700,

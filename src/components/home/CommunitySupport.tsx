@@ -104,21 +104,26 @@ export default function CommunitySupport() {
               sx={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 2,
+                justifyContent: "center",
+                flexWrap: "wrap",
+                gap: 1.5,
                 mt: 3.5,
                 py: 1,
-                px: 3,
+                px: { xs: 2, sm: 3 },
                 borderRadius: 9999,
                 bgcolor: "#F7F8FC",
                 border: "1px solid #E2E8F0",
+                maxWidth: "100%",
+                boxSizing: "border-box",
               }}
             >
               <Box
                 sx={{
-                  width: 10,
-                  height: 10,
+                  width: 8,
+                  height: 8,
                   borderRadius: "50%",
                   bgcolor: "#006000",
+                  flexShrink: 0,
                 }}
               />
               <Typography
@@ -126,18 +131,20 @@ export default function CommunitySupport() {
                 sx={{
                   color: "primary.main",
                   fontWeight: 800,
-                  fontSize: "0.85rem",
-                  letterSpacing: "0.04em",
+                  fontSize: { xs: "0.76rem", sm: "0.85rem" },
+                  letterSpacing: "0.03em",
+                  textAlign: "center",
                 }}
               >
                 Equal Respect • Equal Dignity • Equal Monthly Assistance
               </Typography>
               <Box
                 sx={{
-                  width: 10,
-                  height: 10,
+                  width: 8,
+                  height: 8,
                   borderRadius: "50%",
                   bgcolor: "#F27501",
+                  flexShrink: 0,
                 }}
               />
             </Box>
@@ -293,6 +300,7 @@ export default function CommunitySupport() {
                   size="large"
                   endIcon={<ArrowForwardIcon />}
                   sx={{
+                    width: { xs: "100%", sm: "auto" },
                     bgcolor: "#006000",
                     py: 1.6,
                     borderRadius: 3,
@@ -449,6 +457,7 @@ export default function CommunitySupport() {
                   size="large"
                   endIcon={<ArrowForwardIcon />}
                   sx={{
+                    width: { xs: "100%", sm: "auto" },
                     bgcolor: "#F27501",
                     color: "#FFFFFF",
                     py: 1.6,

@@ -15,8 +15,8 @@ export default function WhatsAppButton() {
     <Box
       sx={{
         position: "fixed",
-        bottom: { xs: 20, md: 32 },
-        right: { xs: 20, md: 32 },
+        bottom: { xs: 18, md: 32 },
+        right: { xs: 18, md: 32 },
         zIndex: 1000,
       }}
     >
@@ -37,8 +37,8 @@ export default function WhatsAppButton() {
           style={{
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: "10px",
-            padding: "12px 18px",
             borderRadius: "9999px",
             backgroundColor: "#25D366",
             color: "#FFFFFF",
@@ -48,34 +48,44 @@ export default function WhatsAppButton() {
             position: "relative",
           }}
         >
-          {/* Subtle pulse wave */}
           <Box
             sx={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              borderRadius: "9999px",
-              bgcolor: "#25D366",
-              opacity: 0.4,
-              animation: "ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite",
-              zIndex: -1,
-            }}
-          />
-
-          <WhatsAppIcon sx={{ fontSize: 26 }} />
-          <Typography
-            component="span"
-            sx={{
-              fontWeight: 700,
-              fontSize: "0.88rem",
-              display: { xs: "none", sm: "inline" },
-              letterSpacing: "0.01em",
+              display: "flex",
+              alignItems: "center",
+              gap: 1.2,
+              px: { xs: 1.6, sm: 2.2 },
+              py: { xs: 1.6, sm: 1.5 },
             }}
           >
-            Direct Support
-          </Typography>
+            {/* Subtle pulse wave */}
+            <Box
+              sx={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                borderRadius: "9999px",
+                bgcolor: "#25D366",
+                opacity: 0.4,
+                animation: "ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite",
+                zIndex: -1,
+              }}
+            />
+
+            <WhatsAppIcon sx={{ fontSize: { xs: 24, sm: 26 } }} />
+            <Typography
+              component="span"
+              sx={{
+                fontWeight: 700,
+                fontSize: "0.88rem",
+                display: { xs: "none", sm: "inline" },
+                letterSpacing: "0.01em",
+              }}
+            >
+              Direct Support
+            </Typography>
+          </Box>
         </motion.a>
       </Tooltip>
     </Box>

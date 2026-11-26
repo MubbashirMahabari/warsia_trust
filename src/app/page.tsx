@@ -7,6 +7,7 @@ import CommunitySupport from "@/components/home/CommunitySupport";
 import BloodDonationSection from "@/components/home/BloodDonationSection";
 import EducationSection from "@/components/home/EducationSection";
 import ImpactSection from "@/components/home/ImpactSection";
+import PresidentFieldwork from "@/components/home/PresidentFieldwork";
 import GallerySection from "@/components/home/GallerySection";
 import VolunteerSection from "@/components/home/VolunteerSection";
 import FinalCTA from "@/components/home/FinalCTA";
@@ -28,6 +29,7 @@ export default function HomePage() {
       <BloodDonationSection />
       <EducationSection />
       <ImpactSection />
+      <PresidentFieldwork />
       <GallerySection limit={6} />
       <VolunteerSection />
       <FinalCTA />

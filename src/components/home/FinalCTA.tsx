@@ -163,11 +163,13 @@ export default function FinalCTA() {
             sx={{
               display: "flex",
               justifyContent: "center",
-              flexWrap: "wrap",
+              flexDirection: { xs: "column", sm: "row" },
+              alignItems: { xs: "stretch", sm: "center" },
               gap: 2.5,
+              width: "100%",
             }}
           >
-            <MagneticButton strength={0.25}>
+            <MagneticButton strength={0.25} style={{ width: "100%" }}>
               <Button
                 component={Link}
                 href="/volunteer"
@@ -176,6 +178,7 @@ export default function FinalCTA() {
                 color="warning"
                 endIcon={<ArrowForwardIcon />}
                 sx={{
+                  width: { xs: "100%", sm: "auto" },
                   px: 4.2,
                   py: 1.7,
                   fontWeight: 800,
@@ -200,6 +203,7 @@ export default function FinalCTA() {
               size="large"
               startIcon={<PhoneIcon />}
               sx={{
+                width: { xs: "100%", sm: "auto" },
                 px: 4,
                 py: 1.6,
                 fontWeight: 700,

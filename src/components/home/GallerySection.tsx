@@ -26,7 +26,7 @@ import { motion, AnimatePresence } from "framer-motion";
 export interface GalleryItem {
   id: string;
   title: string;
-  category: "all" | "religious-harmony" | "community" | "compliance" | "health" | "education" | "monuments";
+  category: "all" | "religious-harmony" | "community" | "compliance" | "health" | "education" | "monuments" | "president-fieldwork";
   categoryLabel: string;
   image: string;
   description: string;
@@ -134,6 +134,61 @@ export const galleryItems: GalleryItem[] = [
     description:
       "Providing dignified monthly financial assistance to both Masjid Imams and Temple Pandits with absolute parity.",
   },
+  {
+    id: "president-ration-distribution",
+    title: "Ration Distribution by the President",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/ration_disturbuting.jpeg",
+    description:
+      "President Mohammed Shafi Mahabari personally distributing ration and essential food grains to underprivileged families in Vijayapura, exemplifying hands-on humanitarian leadership.",
+    featured: true,
+  },
+  {
+    id: "president-swachh-bharat",
+    title: "Swachh Bharat – Leading by Example",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/swach_bharat.jpeg",
+    description:
+      "The President sweeping the streets of Vijayapura as part of the Swachh Bharat (Clean India) mission, demonstrating that true leadership begins with selfless service.",
+  },
+  {
+    id: "president-road-protest",
+    title: "Public Rally for Road Infrastructure",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/protest_for_road.jpeg",
+    description:
+      "Leading a community protest march demanding better road infrastructure for the citizens of Vijayapura, raising public awareness through peaceful democratic action.",
+  },
+  {
+    id: "president-critical-decision",
+    title: "Administrative Advocacy & Decision-Making",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/critical_decision.jpeg",
+    description:
+      "The President meeting with government officials, reviewing vital documents and advocating for community welfare projects in formal administrative settings.",
+  },
+  {
+    id: "president-dc-office-petition",
+    title: "Petition at the Deputy Commissioner's Office",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/social_work_1.jpeg",
+    description:
+      "President Mohammed Shafi Mahabari alongside community members at the Deputy Commissioner's office, Vijayapura, submitting petitions for public welfare and citizens' rights.",
+  },
+  {
+    id: "president-community-advocacy",
+    title: "Grassroots Community Advocacy",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/social_work.jpeg",
+    description:
+      "The President engaging directly with officials and local citizens, ensuring the community's voice is heard through transparent dialogue and collaborative problem-solving.",
+  },
 ];
 
 export default function GallerySection({ limit }: { limit?: number }) {
@@ -142,6 +197,7 @@ export default function GallerySection({ limit }: { limit?: number }) {
 
   const categories = [
     { id: "all", label: "All Works & Heritage" },
+    { id: "president-fieldwork", label: "President's Fieldwork" },
     { id: "monuments", label: "Historic Bijapur Heritage" },
     { id: "community", label: "Community Welfare" },
     { id: "religious-harmony", label: "Religious Harmony" },
@@ -244,9 +300,9 @@ export default function GallerySection({ limit }: { limit?: number }) {
                   onClick={() => setSelectedCategory(cat.id)}
                   sx={{
                     fontWeight: 700,
-                    fontSize: "0.88rem",
-                    px: 1.8,
-                    py: 2.2,
+                    fontSize: { xs: "0.8rem", sm: "0.88rem" },
+                    px: { xs: 1.2, sm: 1.8 },
+                    py: { xs: 1.8, sm: 2.2 },
                     borderRadius: 9999,
                     cursor: "pointer",
                     bgcolor: isSelected ? "#002887" : "#FFFFFF",
@@ -415,7 +471,7 @@ export default function GallerySection({ limit }: { limit?: number }) {
         {limit && (
           <Reveal delay={0.3}>
             <Box sx={{ textAlign: "center", mt: 7 }}>
-              <MagneticButton strength={0.25}>
+              <MagneticButton strength={0.25} style={{ width: "100%" }}>
                 <Button
                   component={Link}
                   href="/gallery"
@@ -423,7 +479,7 @@ export default function GallerySection({ limit }: { limit?: number }) {
                   color="primary"
                   size="large"
                   endIcon={<ArrowForwardIcon />}
-                  sx={{ px: 4, py: 1.6, fontWeight: 800 }}
+                  sx={{ width: { xs: "100%", sm: "auto" }, px: 4, py: 1.6, fontWeight: 800 }}
                 >
                   View Full Trust Gallery
                 </Button>
@@ -440,7 +496,9 @@ export default function GallerySection({ limit }: { limit?: number }) {
           fullWidth
           PaperProps={{
             sx: {
-              borderRadius: 4,
+              borderRadius: { xs: 3, sm: 4 },
+              m: { xs: 1.5, sm: 3 },
+              maxWidth: { xs: "calc(100vw - 24px)", sm: "800px" },
               bgcolor: "#001B5C",
               color: "#FFFFFF",
               overflow: "hidden",

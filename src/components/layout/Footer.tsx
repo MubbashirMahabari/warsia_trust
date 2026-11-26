@@ -380,7 +380,7 @@ export default function Footer() {
             &copy; {currentYear} {siteConfig.name}
           </Typography>
 
-          <Box sx={{ display: "flex", gap: 3 }}>
+          <Box sx={{ display: "flex", gap: { xs: 2, sm: 3 }, flexWrap: "wrap", justifyContent: "center" }}>
             {legalLinks.map((item) => (
               <Link
                 key={item.href}

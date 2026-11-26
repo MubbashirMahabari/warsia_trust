@@ -261,8 +261,8 @@ export default function EducationSection() {
                 brotherhood, and community welfare.
               </Typography>
 
-              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-                <MagneticButton strength={0.25}>
+              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", flexDirection: { xs: "column", sm: "row" } }}>
+                <MagneticButton strength={0.25} style={{ width: "100%" }}>
                   <Button
                     component={Link}
                     href="/initiatives/education"
@@ -270,7 +270,7 @@ export default function EducationSection() {
                     color="primary"
                     size="large"
                     endIcon={<ArrowForwardIcon />}
-                    sx={{ px: 4, py: 1.5, fontWeight: 800 }}
+                    sx={{ width: { xs: "100%", sm: "auto" }, px: 4, py: 1.5, fontWeight: 800 }}
                   >
                     Explore Educational Work
                   </Button>
@@ -282,7 +282,7 @@ export default function EducationSection() {
                   variant="outlined"
                   color="primary"
                   size="large"
-                  sx={{ px: 3.5, py: 1.5, fontWeight: 700 }}
+                  sx={{ width: { xs: "100%", sm: "auto" }, px: 3.5, py: 1.5, fontWeight: 700 }}
                 >
                   Volunteer as Mentor
                 </Button>

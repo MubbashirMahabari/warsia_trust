@@ -388,6 +388,7 @@ export default function InitiativesSection() {
                       size="large"
                       endIcon={<ArrowForwardIcon />}
                       sx={{
+                        width: { xs: "100%", sm: "auto" },
                         px: 3.8,
                         py: 1.4,
                         fontWeight: 800,

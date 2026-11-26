@@ -304,3 +304,52 @@ export function generateFAQSchema(faqs: { question: string; answer: string }[]) 
     })),
   };
 }
+
+export function generatePresidentSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: "Mohammed Shafi H Mahabari",
+      jobTitle: "President",
+      worksFor: {
+        "@type": "NGO",
+        name: siteConfig.name,
+        url: siteUrl,
+      },
+      affiliation: [
+        {
+          "@type": "Organization",
+          name: "All India Human Rights, Vijayapura",
+          roleName: "General Secretary",
+        },
+      ],
+      birthDate: "1967-11-26",
+      birthPlace: {
+        "@type": "Place",
+        name: "Vijayapura (Bijapur), Karnataka, India",
+      },
+      knowsAbout: [
+        "Human Rights Advocacy",
+        "Interfaith Religious Harmony",
+        "Community Education and Pedagogy",
+        "Humanitarian Relief and Social Welfare",
+      ],
+      alumniOf: [
+        {
+          "@type": "EducationalOrganization",
+          name: "Master of Arts (M.A.)",
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "Bachelor of Education (B.Ed.)",
+        },
+      ],
+      image: `${siteUrl}/images/president/mohammed-shafi-mahabari.jpg`,
+      description:
+        "President of Warsia Educational & Social Development Trust and General Secretary of All India Human Rights (Vijayapura). A life dedicated to education, equality, religious harmony, and social welfare.",
+      url: `${siteUrl}/about/president`,
+    },
+  };
+}

@@ -36,8 +36,8 @@ export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [initiativesAnchor, setInitiativesAnchor] =
-    useState<null | HTMLElement>(null);
+  const [dropdownAnchor, setDropdownAnchor] = useState<null | HTMLElement>(null);
+  const [activeDropdownTitle, setActiveDropdownTitle] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,15 +48,21 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleOpenInitiatives = (event: React.MouseEvent<HTMLElement>) => {
-    setInitiativesAnchor(event.currentTarget);
+  const handleOpenDropdown = (event: React.MouseEvent<HTMLElement>, title: string) => {
+    setDropdownAnchor(event.currentTarget);
+    setActiveDropdownTitle(title);
   };
 
-  const handleCloseInitiatives = () => {
-    setInitiativesAnchor(null);
+  const handleCloseDropdown = () => {
+    setDropdownAnchor(null);
+    setActiveDropdownTitle(null);
   };
 
-  const getInitiativeIcon = (href: string) => {
+  const getSubMenuIcon = (href: string) => {
+    if (href === "/about/president")
+      return <VerifiedIcon sx={{ fontSize: 20, color: "#F27501" }} />;
+    if (href === "/about")
+      return <VolunteerActivismIcon sx={{ fontSize: 20, color: "#002887" }} />;
     if (href.includes("masjid"))
       return <MosqueIcon sx={{ fontSize: 20, color: "#006000" }} />;
     if (href.includes("temple"))
@@ -176,10 +182,11 @@ export default function Header() {
           <Toolbar
             disableGutters
             sx={{
-              minHeight: { xs: 68, md: 78 },
+              minHeight: { xs: 64, md: 78 },
               justifyContent: "space-between",
               alignItems: "center",
               width: "100%",
+              px: { xs: 0.5, sm: 0 },
             }}
           >
             {/* Logo and Brand Title */}
@@ -275,17 +282,18 @@ export default function Header() {
                   (item.href !== "/" && pathname.startsWith(item.href));
 
                 if (item.children) {
+                  const isMenuOpen =
+                    activeDropdownTitle === item.title && Boolean(dropdownAnchor);
+
                   return (
                     <Box key={item.title}>
                       <Button
-                        onClick={handleOpenInitiatives}
+                        onClick={(e) => handleOpenDropdown(e, item.title)}
                         endIcon={
                           <KeyboardArrowDownIcon
                             sx={{
                               fontSize: 18,
-                              transform: Boolean(initiativesAnchor)
-                                ? "rotate(180deg)"
-                                : "rotate(0deg)",
+                              transform: isMenuOpen ? "rotate(180deg)" : "rotate(0deg)",
                               transition: "transform 0.2s",
                             }}
                           />
@@ -307,9 +315,9 @@ export default function Header() {
                       </Button>
 
                       <Menu
-                        anchorEl={initiativesAnchor}
-                        open={Boolean(initiativesAnchor)}
-                        onClose={handleCloseInitiatives}
+                        anchorEl={dropdownAnchor}
+                        open={isMenuOpen}
+                        onClose={handleCloseDropdown}
                         anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
                         transformOrigin={{ vertical: "top", horizontal: "left" }}
                         PaperProps={{
@@ -324,38 +332,40 @@ export default function Header() {
                           },
                         }}
                       >
-                        <MenuItem
-                          component={Link}
-                          href="/initiatives"
-                          onClick={handleCloseInitiatives}
-                          sx={{
-                            borderRadius: 2.5,
-                            py: 1.4,
-                            bgcolor: "rgba(0, 40, 135, 0.04)",
-                            mb: 1,
-                            "&:hover": {
-                              bgcolor: "rgba(0, 40, 135, 0.08)",
-                            },
-                          }}
-                        >
-                          <ListItemText
-                            primary="All Initiatives Overview"
-                            secondary="Explore our 6 core humanitarian pillars"
-                            primaryTypographyProps={{
-                              fontWeight: 800,
-                              color: "primary.main",
-                              fontSize: "0.94rem",
+                        {item.title === "Initiatives" && (
+                          <MenuItem
+                            component={Link}
+                            href="/initiatives"
+                            onClick={handleCloseDropdown}
+                            sx={{
+                              borderRadius: 2.5,
+                              py: 1.4,
+                              bgcolor: "rgba(0, 40, 135, 0.04)",
+                              mb: 1,
+                              "&:hover": {
+                                bgcolor: "rgba(0, 40, 135, 0.08)",
+                              },
                             }}
-                            secondaryTypographyProps={{ fontSize: "0.78rem" }}
-                          />
-                        </MenuItem>
+                          >
+                            <ListItemText
+                              primary="All Initiatives Overview"
+                              secondary="Explore our 6 core humanitarian pillars"
+                              primaryTypographyProps={{
+                                fontWeight: 800,
+                                color: "primary.main",
+                                fontSize: "0.94rem",
+                              }}
+                              secondaryTypographyProps={{ fontSize: "0.78rem" }}
+                            />
+                          </MenuItem>
+                        )}
 
                         {item.children.map((sub) => (
                           <MenuItem
                             key={sub.href}
                             component={Link}
                             href={sub.href}
-                            onClick={handleCloseInitiatives}
+                            onClick={handleCloseDropdown}
                             sx={{
                               borderRadius: 2.5,
                               py: 1.2,
@@ -368,7 +378,7 @@ export default function Header() {
                               },
                             }}
                           >
-                            <Box sx={{ mt: 0.3 }}>{getInitiativeIcon(sub.href)}</Box>
+                            <Box sx={{ mt: 0.3 }}>{getSubMenuIcon(sub.href)}</Box>
                             <ListItemText
                               primary={sub.title}
                               secondary={sub.description}
@@ -382,7 +392,6 @@ export default function Header() {
                               }}
                               secondaryTypographyProps={{
                                 fontSize: "0.76rem",
-                                noWrap: true,
                               }}
                             />
                           </MenuItem>

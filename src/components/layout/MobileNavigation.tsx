@@ -42,9 +42,23 @@ export default function MobileNavigation({
   onClose,
 }: MobileNavigationProps) {
   const pathname = usePathname();
-  const [initiativesOpen, setInitiativesOpen] = useState(true);
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    "About Us": true,
+    Initiatives: true,
+  });
+
+  const toggleSection = (title: string) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [title]: !prev[title],
+    }));
+  };
 
   const getSubIcon = (href: string) => {
+    if (href === "/about/president")
+      return <VerifiedIcon sx={{ fontSize: 18, color: "#F27501" }} />;
+    if (href === "/about")
+      return <VolunteerActivismIcon sx={{ fontSize: 18, color: "#002887" }} />;
     if (href.includes("masjid")) return <MosqueIcon sx={{ fontSize: 18, color: "#006000" }} />;
     if (href.includes("temple")) return <TempleHinduIcon sx={{ fontSize: 18, color: "#F27501" }} />;
     if (href.includes("blood")) return <BloodtypeIcon sx={{ fontSize: 18, color: "#C62828" }} />;
@@ -60,11 +74,15 @@ export default function MobileNavigation({
       PaperProps={{
         sx: {
           width: { xs: "86%", sm: 400 },
+          maxWidth: "100vw",
+          height: "100%",
+          maxHeight: "100dvh",
           display: "flex",
           flexDirection: "column",
           bgcolor: "#FFFFFF",
           p: 0,
           boxShadow: "-10px 0 50px rgba(0, 27, 92, 0.25)",
+          overflow: "hidden",
         },
       }}
     >
@@ -77,6 +95,7 @@ export default function MobileNavigation({
           p: 2.8,
           borderBottom: "1px solid #E2E8F0",
           bgcolor: "#F7F8FC",
+          flexShrink: 0,
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
@@ -130,6 +149,7 @@ export default function MobileNavigation({
           px: 2.5,
           py: 1.2,
           textAlign: "center",
+          flexShrink: 0,
         }}
       >
         <Typography
@@ -147,7 +167,7 @@ export default function MobileNavigation({
       </Box>
 
       {/* Navigation Links */}
-      <Box sx={{ flex: 1, overflowY: "auto", py: 2 }}>
+      <Box sx={{ flex: 1, overflowY: "auto", py: 2, minHeight: 0 }}>
         <List disablePadding>
           {mainNavigation.map((item, idx) => {
             const isActive =
@@ -155,11 +175,13 @@ export default function MobileNavigation({
               (item.href !== "/" && pathname.startsWith(item.href));
 
             if (item.children) {
+              const isOpen = Boolean(openSections[item.title]);
+
               return (
                 <React.Fragment key={item.title}>
                   <ListItem disablePadding>
                     <ListItemButton
-                      onClick={() => setInitiativesOpen(!initiativesOpen)}
+                      onClick={() => toggleSection(item.title)}
                       sx={{
                         px: 3,
                         py: 1.6,
@@ -178,7 +200,7 @@ export default function MobileNavigation({
                       />
                       <KeyboardArrowDownIcon
                         sx={{
-                          transform: initiativesOpen ? "rotate(180deg)" : "rotate(0deg)",
+                          transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                           transition: "transform 0.25s ease",
                           color: "text.secondary",
                         }}
@@ -186,25 +208,27 @@ export default function MobileNavigation({
                     </ListItemButton>
                   </ListItem>
 
-                  <Collapse in={initiativesOpen} timeout="auto" unmountOnExit>
+                  <Collapse in={isOpen} timeout="auto" unmountOnExit>
                     <List disablePadding sx={{ bgcolor: "#F7F8FC", py: 1 }}>
-                      <ListItem disablePadding>
-                        <ListItemButton
-                          component={Link}
-                          href="/initiatives"
-                          onClick={onClose}
-                          sx={{ pl: 4.5, py: 1.2 }}
-                        >
-                          <ListItemText
-                            primary="All Initiatives Overview"
-                            primaryTypographyProps={{
-                              fontSize: "0.92rem",
-                              fontWeight: 700,
-                              color: "primary.main",
-                            }}
-                          />
-                        </ListItemButton>
-                      </ListItem>
+                      {item.title === "Initiatives" && (
+                        <ListItem disablePadding>
+                          <ListItemButton
+                            component={Link}
+                            href="/initiatives"
+                            onClick={onClose}
+                            sx={{ pl: 4.5, py: 1.2 }}
+                          >
+                            <ListItemText
+                              primary="All Initiatives Overview"
+                              primaryTypographyProps={{
+                                fontSize: "0.92rem",
+                                fontWeight: 700,
+                                color: "primary.main",
+                              }}
+                            />
+                          </ListItemButton>
+                        </ListItem>
+                      )}
 
                       {item.children.map((subItem) => (
                         <ListItem disablePadding key={subItem.href}>
@@ -228,17 +252,14 @@ export default function MobileNavigation({
                               primary={subItem.title}
                               secondary={subItem.description}
                               primaryTypographyProps={{
-                                fontSize: "0.88rem",
                                 fontWeight: pathname === subItem.href ? 800 : 600,
                                 color:
                                   pathname === subItem.href
                                     ? "primary.main"
                                     : "text.primary",
+                                fontSize: "0.9rem",
                               }}
-                              secondaryTypographyProps={{
-                                fontSize: "0.74rem",
-                                noWrap: true,
-                              }}
+                              secondaryTypographyProps={{ fontSize: "0.76rem" }}
                             />
                           </ListItemButton>
                         </ListItem>
@@ -282,32 +303,33 @@ export default function MobileNavigation({
       {/* Drawer Footer with Quick Contact Actions */}
       <Box
         sx={{
-          p: 3,
+          p: { xs: 2, sm: 3 },
           bgcolor: "#F7F8FC",
           borderTop: "1px solid #E2E8F0",
+          flexShrink: 0,
         }}
       >
-        <Box sx={{ mb: 2.5 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-            <LocationOnIcon sx={{ fontSize: 18, color: "secondary.main" }} />
-            <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 600 }}>
+        <Box sx={{ mb: 1.5 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
+            <LocationOnIcon sx={{ fontSize: 16, color: "secondary.main" }} />
+            <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 600, fontSize: "0.72rem" }}>
               Vijayapura, Karnataka – 586101
             </Typography>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <PhoneIcon sx={{ fontSize: 18, color: "warning.main" }} />
+            <PhoneIcon sx={{ fontSize: 16, color: "warning.main" }} />
             <Typography
               component="a"
               href={getTelLink(siteConfig.contact.primaryPhone)}
               variant="caption"
-              sx={{ color: "text.primary", fontWeight: 800, textDecoration: "none" }}
+              sx={{ color: "text.primary", fontWeight: 800, textDecoration: "none", fontSize: "0.72rem" }}
             >
               +91 {formatPhone(siteConfig.contact.primaryPhone)}
             </Typography>
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <Button
             component="a"
             href={getWhatsAppLink()}
@@ -316,8 +338,8 @@ export default function MobileNavigation({
             variant="contained"
             color="warning"
             fullWidth
-            startIcon={<WhatsAppIcon />}
-            sx={{ py: 1.4, fontWeight: 800, borderRadius: 9999 }}
+            startIcon={<WhatsAppIcon sx={{ fontSize: 18 }} />}
+            sx={{ py: 1, fontWeight: 800, borderRadius: 9999, fontSize: "0.85rem" }}
           >
             Connect on WhatsApp
           </Button>
@@ -329,7 +351,7 @@ export default function MobileNavigation({
             variant="outlined"
             color="primary"
             fullWidth
-            sx={{ py: 1.2, fontWeight: 700, borderRadius: 9999 }}
+            sx={{ py: 0.8, fontWeight: 700, borderRadius: 9999, fontSize: "0.85rem" }}
           >
             Contact Trust Office
           </Button>

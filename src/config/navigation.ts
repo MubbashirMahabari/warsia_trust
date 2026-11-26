@@ -13,6 +13,18 @@ export const mainNavigation: NavItem[] = [
   {
     title: "About Us",
     href: "/about",
+    children: [
+      {
+        title: "About Our Trust",
+        href: "/about",
+        description: "Mission, vision, leadership, and registration profile",
+      },
+      {
+        title: "President's Biography",
+        href: "/about/president",
+        description: "Life journey, education, and social service of Mohammed Shafi H Mahabari",
+      },
+    ],
   },
   {
     title: "Initiatives",
@@ -62,6 +74,7 @@ export const mainNavigation: NavItem[] = [
 export const footerQuickLinks: NavItem[] = [
   { title: "Home", href: "/" },
   { title: "About Our Trust", href: "/about" },
+  { title: "President's Biography", href: "/about/president" },
   { title: "Our Initiatives", href: "/initiatives" },
   { title: "Community Gallery", href: "/gallery" },
   { title: "Join as Volunteer", href: "/volunteer" },

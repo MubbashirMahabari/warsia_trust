@@ -282,8 +282,12 @@ let baseTheme = createTheme({
           maxWidth: "1320px",
           marginLeft: "auto !important",
           marginRight: "auto !important",
-          paddingLeft: "20px",
-          paddingRight: "20px",
+          paddingLeft: "16px",
+          paddingRight: "16px",
+          "@media (min-width: 480px)": {
+            paddingLeft: "20px",
+            paddingRight: "20px",
+          },
           "@media (min-width: 600px)": {
             paddingLeft: "32px",
             paddingRight: "32px",

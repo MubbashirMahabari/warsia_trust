@@ -15,6 +15,7 @@ import Reveal from "@/components/animations/Reveal";
 import TextReveal from "@/components/animations/TextReveal";
 import ParallaxImage from "@/components/animations/ParallaxImage";
 import StaggerContainer from "@/components/animations/StaggerContainer";
+import PresidentPreview from "@/components/home/PresidentPreview";
 import {
   ArrowForwardIcon,
   CheckCircleIcon,
@@ -229,7 +230,7 @@ export default function AboutSection() {
 
             {/* CTAs */}
             <Reveal delay={0.5} direction="up">
-              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", flexDirection: { xs: "column", sm: "row" } }}>
                 <Button
                   component={Link}
                   href="/about"
@@ -237,7 +238,7 @@ export default function AboutSection() {
                   color="primary"
                   size="large"
                   endIcon={<ArrowForwardIcon />}
-                  sx={{ px: 3.8, py: 1.4, fontWeight: 800 }}
+                  sx={{ width: { xs: "100%", sm: "auto" }, px: 3.8, py: 1.4, fontWeight: 800 }}
                 >
                   Read Full Trust Story
                 </Button>
@@ -248,7 +249,7 @@ export default function AboutSection() {
                   variant="outlined"
                   color="primary"
                   size="large"
-                  sx={{ px: 3.5, py: 1.4, fontWeight: 700 }}
+                  sx={{ width: { xs: "100%", sm: "auto" }, px: 3.5, py: 1.4, fontWeight: 700 }}
                 >
                   Contact Trust Office
                 </Button>
@@ -475,6 +476,9 @@ export default function AboutSection() {
             ))}
           </Box>
         </Box>
+
+        {/* President Profile Spotlight Preview */}
+        <PresidentPreview />
       </Container>
     </Box>
   );

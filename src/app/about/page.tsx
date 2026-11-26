@@ -237,18 +237,54 @@ export default function AboutPage() {
                   >
                     TRUST LEADERSHIP
                   </Typography>
-                  <Typography
-                    variant="h6"
-                    sx={{ fontWeight: 900, color: "primary.main", mt: 0.5 }}
-                  >
-                    {siteConfig.president}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{ color: "secondary.dark", fontWeight: 700 }}
-                  >
-                    President, Warsia Trust
-                  </Typography>
+
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 2, mt: 1.5, mb: 1.5 }}>
+                    <Box
+                      sx={{
+                        position: "relative",
+                        width: 58,
+                        height: 58,
+                        borderRadius: "50%",
+                        overflow: "hidden",
+                        border: "2px solid #F27501",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Image
+                        src="/images/president/mohammed-shafi-mahabari-closeup.jpg"
+                        alt={siteConfig.president}
+                        fill
+                        style={{ objectFit: "cover" }}
+                      />
+                    </Box>
+                    <Box>
+                      <Typography
+                        variant="h6"
+                        sx={{ fontWeight: 900, color: "primary.main", fontSize: "1.05rem", lineHeight: 1.2 }}
+                      >
+                        {siteConfig.president}
+                      </Typography>
+                      <Typography
+                        variant="body2"
+                        sx={{ color: "secondary.dark", fontWeight: 700, fontSize: "0.85rem" }}
+                      >
+                        President, Warsia Trust
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  <Link href="/about/president" style={{ textDecoration: "none", width: "100%", display: "block" }}>
+                    <Button
+                      variant="outlined"
+                      color="primary"
+                      size="small"
+                      fullWidth
+                      endIcon={<ArrowForwardIcon />}
+                      sx={{ fontWeight: 800, py: 0.8, my: 1, borderRadius: 2 }}
+                    >
+                      View President Biography
+                    </Button>
+                  </Link>
 
                   <Typography
                     variant="overline"

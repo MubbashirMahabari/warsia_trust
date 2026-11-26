@@ -197,8 +197,8 @@ export default function BloodDonationSection() {
               </Box>
 
               {/* CTAs per prompt: "Become a Blood Donor" & "Contact Our Trust" */}
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2.2 }}>
-                <MagneticButton strength={0.25}>
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2.2, flexDirection: { xs: "column", sm: "row" } }}>
+                <MagneticButton strength={0.25} style={{ width: "100%" }}>
                   <Button
                     component="a"
                     href={bloodWhatsAppLink}
@@ -208,6 +208,7 @@ export default function BloodDonationSection() {
                     size="large"
                     startIcon={<WhatsAppIcon sx={{ fontSize: 22 }} />}
                     sx={{
+                      width: { xs: "100%", sm: "auto" },
                       bgcolor: "#C62828",
                       color: "#FFFFFF",
                       fontWeight: 800,
@@ -230,6 +231,7 @@ export default function BloodDonationSection() {
                   variant="outlined"
                   size="large"
                   sx={{
+                    width: { xs: "100%", sm: "auto" },
                     borderColor: "rgba(255, 255, 255, 0.4)",
                     color: "#FFFFFF",
                     fontWeight: 700,
@@ -260,7 +262,7 @@ export default function BloodDonationSection() {
                   border: "1.5px solid rgba(255, 255, 255, 0.18)",
                   backdropFilter: "blur(20px)",
                   WebkitBackdropFilter: "blur(20px)",
-                  p: { xs: 3.5, sm: 4.5 },
+                  p: { xs: 2.5, sm: 4.5 },
                   boxShadow: "0 25px 60px rgba(0, 0, 0, 0.3)",
                 }}
               >
