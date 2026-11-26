@@ -35,6 +35,61 @@ export interface GalleryItem {
 
 export const galleryItems: GalleryItem[] = [
   {
+    id: "president-ration-distribution",
+    title: "Ration Distribution by the President",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/ration_disturbuting.jpeg",
+    description:
+      "President Mohammed Shafi Mahabari personally distributing ration and essential food grains to underprivileged families in Vijayapura, exemplifying hands-on humanitarian leadership.",
+    featured: true,
+  },
+  {
+    id: "president-swachh-bharat",
+    title: "Swachh Bharat – Leading by Example",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/swach_bharat.jpeg",
+    description:
+      "The President sweeping the streets of Vijayapura as part of the Swachh Bharat (Clean India) mission, demonstrating that true leadership begins with selfless service.",
+  },
+  {
+    id: "president-road-protest",
+    title: "Public Rally for Road Infrastructure",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/protest_for_road.jpeg",
+    description:
+      "Leading a community protest march demanding better road infrastructure for the citizens of Vijayapura, raising public awareness through peaceful democratic action.",
+  },
+  {
+    id: "president-critical-decision",
+    title: "Administrative Advocacy & Decision-Making",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/critical_decision.jpeg",
+    description:
+      "The President meeting with government officials, reviewing vital documents and advocating for community welfare projects in formal administrative settings.",
+  },
+  {
+    id: "president-dc-office-petition",
+    title: "Petition at the Deputy Commissioner's Office",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/social_work_1.jpeg",
+    description:
+      "President Mohammed Shafi Mahabari alongside community members at the Deputy Commissioner's office, Vijayapura, submitting petitions for public welfare and citizens' rights.",
+  },
+  {
+    id: "president-community-advocacy",
+    title: "Grassroots Community Advocacy",
+    category: "president-fieldwork",
+    categoryLabel: "President's Fieldwork",
+    image: "/work/social_work.jpeg",
+    description:
+      "The President engaging directly with officials and local citizens, ensuring the community's voice is heard through transparent dialogue and collaborative problem-solving.",
+  },
+  {
     id: "gol-gumbaz-heritage",
     title: "Gol Gumbaz – Pride of Vijayapura",
     category: "monuments",
@@ -133,61 +188,6 @@ export const galleryItems: GalleryItem[] = [
     image: "/images/generic/spiritual-guidance.jpg",
     description:
       "Providing dignified monthly financial assistance to both Masjid Imams and Temple Pandits with absolute parity.",
-  },
-  {
-    id: "president-ration-distribution",
-    title: "Ration Distribution by the President",
-    category: "president-fieldwork",
-    categoryLabel: "President's Fieldwork",
-    image: "/work/ration_disturbuting.jpeg",
-    description:
-      "President Mohammed Shafi Mahabari personally distributing ration and essential food grains to underprivileged families in Vijayapura, exemplifying hands-on humanitarian leadership.",
-    featured: true,
-  },
-  {
-    id: "president-swachh-bharat",
-    title: "Swachh Bharat – Leading by Example",
-    category: "president-fieldwork",
-    categoryLabel: "President's Fieldwork",
-    image: "/work/swach_bharat.jpeg",
-    description:
-      "The President sweeping the streets of Vijayapura as part of the Swachh Bharat (Clean India) mission, demonstrating that true leadership begins with selfless service.",
-  },
-  {
-    id: "president-road-protest",
-    title: "Public Rally for Road Infrastructure",
-    category: "president-fieldwork",
-    categoryLabel: "President's Fieldwork",
-    image: "/work/protest_for_road.jpeg",
-    description:
-      "Leading a community protest march demanding better road infrastructure for the citizens of Vijayapura, raising public awareness through peaceful democratic action.",
-  },
-  {
-    id: "president-critical-decision",
-    title: "Administrative Advocacy & Decision-Making",
-    category: "president-fieldwork",
-    categoryLabel: "President's Fieldwork",
-    image: "/work/critical_decision.jpeg",
-    description:
-      "The President meeting with government officials, reviewing vital documents and advocating for community welfare projects in formal administrative settings.",
-  },
-  {
-    id: "president-dc-office-petition",
-    title: "Petition at the Deputy Commissioner's Office",
-    category: "president-fieldwork",
-    categoryLabel: "President's Fieldwork",
-    image: "/work/social_work_1.jpeg",
-    description:
-      "President Mohammed Shafi Mahabari alongside community members at the Deputy Commissioner's office, Vijayapura, submitting petitions for public welfare and citizens' rights.",
-  },
-  {
-    id: "president-community-advocacy",
-    title: "Grassroots Community Advocacy",
-    category: "president-fieldwork",
-    categoryLabel: "President's Fieldwork",
-    image: "/work/social_work.jpeg",
-    description:
-      "The President engaging directly with officials and local citizens, ensuring the community's voice is heard through transparent dialogue and collaborative problem-solving.",
   },
 ];
 

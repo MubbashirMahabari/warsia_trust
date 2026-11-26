@@ -131,3 +131,23 @@ export const GavelIcon = createSvgIcon(
   <path d="M1 21h12v2H1zM5.24 8.07l2.83-2.83 9.9 9.9-2.83 2.83zM12.31 1l5.66 5.66-2.12 2.12-5.66-5.66zM3.83 9.48l5.66 5.66-2.12 2.12-5.66-5.66z" />,
   "Gavel"
 );
+
+export const ChatIcon = createSvgIcon(
+  <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />,
+  "Chat"
+);
+
+export const SendIcon = createSvgIcon(
+  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />,
+  "Send"
+);
+
+export const RestartAltIcon = createSvgIcon(
+  <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6 0 2.97-2.16 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93 0-4.42-3.58-8-8-8zm-6 8c0-1.65.67-3.15 1.76-4.24L6.34 7.34C4.9 8.79 4 10.79 4 13c0 4.08 3.05 7.44 7 7.93v-2.02c-2.84-.48-5-2.94-5-5.91z" />,
+  "RestartAlt"
+);
+
+export const MinimizeIcon = createSvgIcon(
+  <path d="M6 19h12v2H6z" />,
+  "Minimize"
+);

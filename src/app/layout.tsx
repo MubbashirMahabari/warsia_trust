@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/animations/ScrollProgress";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
+import Chatbot from "@/components/chatbot/Chatbot";
 import {
   constructMetadata,
   generateOrganizationSchema,
@@ -75,7 +76,8 @@ export default function RootLayout({
             </main>
             <Footer />
           </div>
-          <WhatsAppButton />
+          {/* <WhatsAppButton /> */}
+          <Chatbot />
         </ThemeRegistry>
       </body>
     </html>

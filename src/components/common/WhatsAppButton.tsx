@@ -15,9 +15,9 @@ export default function WhatsAppButton() {
     <Box
       sx={{
         position: "fixed",
-        bottom: { xs: 18, md: 32 },
-        right: { xs: 18, md: 32 },
-        zIndex: 1000,
+        bottom: { xs: 84, md: 96 },
+        right: { xs: 18, md: 28 },
+        zIndex: 1100,
       }}
     >
       <Tooltip
