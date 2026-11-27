@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { easeOutExpo } from "@/lib/animations";
 
 interface RevealProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   delay?: number;
   duration?: number;
   direction?: "up" | "down" | "left" | "right" | "none";

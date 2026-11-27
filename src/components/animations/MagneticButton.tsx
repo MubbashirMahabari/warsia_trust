@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface MagneticButtonProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   strength?: number; // pull strength (default 0.25)
   className?: string;
   style?: React.CSSProperties;

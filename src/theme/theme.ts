@@ -25,7 +25,7 @@ export const brandColors = {
   navyOverlay: "rgba(0, 27, 92, 0.85)",
 };
 
-let baseTheme = createTheme({
+const baseTheme = createTheme({
   palette: {
     mode: "light",
     primary: {

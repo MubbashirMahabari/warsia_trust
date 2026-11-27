@@ -79,7 +79,10 @@ export default function Hero() {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "repeat(2, minmax(0, 1fr))" },
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              lg: "repeat(2, minmax(0, 1fr))",
+            },
             gap: { xs: 5, lg: 7 },
             alignItems: "center",
             minHeight: { lg: "80vh" },
@@ -106,7 +109,9 @@ export default function Hero() {
                   maxWidth: "100%",
                 }}
               >
-                <VerifiedIcon sx={{ fontSize: 16, color: "#F27501", flexShrink: 0 }} />
+                <VerifiedIcon
+                  sx={{ fontSize: 16, color: "#F27501", flexShrink: 0 }}
+                />
                 <Typography
                   variant="caption"
                   sx={{
@@ -193,8 +198,8 @@ export default function Hero() {
                   mb: 3,
                 }}
               >
-                Creating meaningful change through education, community
-                support, blood donation, and service beyond boundaries.
+                Creating meaningful change through education, community support,
+                blood donation, and service beyond boundaries.
               </Typography>
             </Reveal>
 
@@ -215,7 +220,9 @@ export default function Hero() {
                   boxSizing: "border-box",
                 }}
               >
-                <Diversity3Icon sx={{ color: "#F27501", fontSize: 22, flexShrink: 0 }} />
+                <Diversity3Icon
+                  sx={{ color: "#F27501", fontSize: 22, flexShrink: 0 }}
+                />
                 <Typography
                   sx={{
                     fontStyle: "italic",
@@ -264,36 +271,45 @@ export default function Hero() {
                     Discover Our Mission
                   </Button>
                 </MagneticButton>
-
-                <Button
-                  component={Link}
-                  href="/initiatives"
-                  variant="outlined"
-                  size="large"
-                  sx={{
-                    width: { xs: "100%", sm: "auto" },
-                    px: { xs: 3, sm: 3.5 },
-                    py: 1.5,
-                    fontWeight: 700,
-                    fontSize: "1rem",
-                    borderColor: "rgba(255,255,255,0.45)",
-                    color: "#FFFFFF",
-                    borderRadius: 9999,
-                    bgcolor: "rgba(255,255,255,0.05)",
-                    "&:hover": {
-                      borderColor: "#FFFFFF",
-                      bgcolor: "rgba(255,255,255,0.12)",
-                    },
-                  }}
-                >
-                  Explore Our Initiatives
-                </Button>
+                <MagneticButton strength={0.2} style={{ width: "100%" }}>
+                  <Button
+                    component={Link}
+                    href="/initiatives"
+                    variant="outlined"
+                    size="large"
+                    sx={{
+                      width: { xs: "100%", sm: "auto" },
+                      px: { xs: 3, sm: 4 },
+                      py: 1.5,
+                      fontWeight: 700,
+                      fontSize: "1rem",
+                      borderColor: "rgba(255,255,255,0.45)",
+                      color: "#FFFFFF",
+                      borderRadius: 9999,
+                      bgcolor: "rgba(255,255,255,0.05)",
+                      "&:hover": {
+                        borderColor: "#FFFFFF",
+                        bgcolor: "rgba(255,255,255,0.12)",
+                      },
+                    }}
+                  >
+                    Explore Our Initiatives
+                  </Button>
+                </MagneticButton>
               </Box>
             </Reveal>
           </Box>
 
           {/* RIGHT: Image showcase card */}
-          <Box sx={{ display: "block", mt: { xs: 5, lg: 0 }, minWidth: 0, width: "100%", maxWidth: "100%" }}>
+          <Box
+            sx={{
+              display: "block",
+              mt: { xs: 5, lg: 0 },
+              minWidth: 0,
+              width: "100%",
+              maxWidth: "100%",
+            }}
+          >
             <Reveal delay={0.3} direction="left" scale>
               <Box
                 sx={{
@@ -352,7 +368,9 @@ export default function Hero() {
                       boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
                     }}
                   >
-                    <VerifiedIcon sx={{ color: "#F27501", fontSize: { xs: 14, sm: 16 } }} />
+                    <VerifiedIcon
+                      sx={{ color: "#F27501", fontSize: { xs: 14, sm: 16 } }}
+                    />
                     <Typography
                       sx={{
                         fontWeight: 800,
@@ -402,7 +420,11 @@ export default function Hero() {
                       {siteConfig.president}
                     </Typography>
                     <Typography
-                      sx={{ color: "rgba(255,255,255,0.7)", fontSize: { xs: "0.75rem", sm: "0.82rem" }, lineHeight: 1.4 }}
+                      sx={{
+                        color: "rgba(255,255,255,0.7)",
+                        fontSize: { xs: "0.75rem", sm: "0.82rem" },
+                        lineHeight: 1.4,
+                      }}
                     >
                       President, Warsia Educational & Social Development Trust
                     </Typography>
@@ -410,7 +432,9 @@ export default function Hero() {
                 </Box>
 
                 {/* Initiative pillars */}
-                <Box sx={{ p: { xs: 2, sm: 2.5 }, bgcolor: "rgba(0,20,80,0.8)" }}>
+                <Box
+                  sx={{ p: { xs: 2, sm: 2.5 }, bgcolor: "rgba(0,20,80,0.8)" }}
+                >
                   <Typography
                     sx={{
                       color: "#F27501",
@@ -423,23 +447,37 @@ export default function Hero() {
                   >
                     Core Pillars of Service
                   </Typography>
-                  <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+                  <Box
+                    sx={{ display: "flex", flexDirection: "column", gap: 1 }}
+                  >
                     {[
                       {
-                        icon: <MosqueIcon sx={{ color: "#81C784", fontSize: 18 }} />,
-                        alt: <TempleHinduIcon sx={{ color: "#FFB74D", fontSize: 18 }} />,
+                        icon: (
+                          <MosqueIcon sx={{ color: "#81C784", fontSize: 18 }} />
+                        ),
+                        alt: (
+                          <TempleHinduIcon
+                            sx={{ color: "#FFB74D", fontSize: 18 }}
+                          />
+                        ),
                         label: "Religious Harmony Honorarium",
                         sub: "Equal monthly support: Masjid Imams & Temple Pandits",
                         bg: "rgba(0,40,135,0.5)",
                       },
                       {
-                        icon: <BloodtypeIcon sx={{ color: "#FF8A80", fontSize: 18 }} />,
+                        icon: (
+                          <BloodtypeIcon
+                            sx={{ color: "#FF8A80", fontSize: 18 }}
+                          />
+                        ),
                         label: "Emergency Blood Network",
                         sub: "Voluntary donors serving Vijayapura hospitals",
                         bg: "rgba(198,40,40,0.2)",
                       },
                       {
-                        icon: <SchoolIcon sx={{ color: "#81C784", fontSize: 18 }} />,
+                        icon: (
+                          <SchoolIcon sx={{ color: "#81C784", fontSize: 18 }} />
+                        ),
                         label: "Education & Social Welfare",
                         sub: "Schooling support, youth mentoring & community relief",
                         bg: "rgba(0,96,0,0.25)",
@@ -542,7 +580,11 @@ export default function Hero() {
             >
               <motion.div
                 animate={{ y: [0, 10, 0], opacity: [0.7, 0.2, 0.7] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
                 style={{
                   width: 4,
                   height: 4,

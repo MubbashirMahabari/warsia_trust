@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { staggerContainer } from "@/lib/animations";
 
 interface StaggerContainerProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   stagger?: number;
   delay?: number;
   className?: string;

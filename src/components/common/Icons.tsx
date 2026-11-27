@@ -147,6 +147,11 @@ export const RestartAltIcon = createSvgIcon(
   "RestartAlt"
 );
 
+export const HomeIcon = createSvgIcon(
+  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />,
+  "Home"
+);
+
 export const MinimizeIcon = createSvgIcon(
   <path d="M6 19h12v2H6z" />,
   "Minimize"
